@@ -30,3 +30,6 @@ Once all of the components of the JCoz system are up and running, we're ready to
 
 A slightly higher-level visualization of this workflow is outlined as such:
 ![JCoz Architecture Diagram](https://github.com/Decave/jcoz_website/blob/master/images/jcoz_architecture.png?raw=true)
+
+# Common Confusions
+The workflow can be a bit confusing because there are several moving parts, some of which happen in Java, and some of which happen natively. See our [FAQs](https://github.com/Decave/JCoz/wiki/FAQs) page to see if your question is answered. If it's not, feel free to open up an issue in GitHub with the `question` label so we can answer it and add it to the FAQs.
