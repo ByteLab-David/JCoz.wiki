@@ -17,3 +17,24 @@ Unfortunately, the JVM uses a very inefficient methodology called safepointing t
 
 * **How do you communicate from the Java RMi service layer down to the native agent layer?**
 We use a [http://docs.oracle.com/cd/E19206-01/816-4178/6madjde6f/index.html](Java MBean Proxy), which allows us to make [Java Native Interface (JNI)](https://en.wikipedia.org/wiki/Java_Native_Interface) calls. A JNI call is called from the Java layer, and then executed in the native layer. It's a pretty nifty way to control the overall logic of a program in Java, but actually have it execute natively. This allows us to do the things we need to in the native layer, e.g. set breakpoints, query stacktraces, etc, but have the overall flow of the profiler be controlled in Java.
+
+* **Can I contribute to JCoz?**
+Absolutely. Send an email to david@javacoz.com and we'll get you started. If enough people are interested we'll create a mailing list.
+
+* **What type of experience do I need to contribute to JCoz?**
+C / C++ and Java are required for contributing to the profiler itself. However, we are always in need of people to contribute to the website, add documentation, and and test. If you're just learning either language, that might be a good place to start.
+
+* **How do I submit changes to JCoz?**
+Fork the base repo and submit a PR. GitHub explains how to do this here: https://help.github.com/articles/creating-a-pull-request-from-a-fork/.
+
+* **I found a bug, what should I do?**
+Oops. Please submit an issue on our repo's [issues](https://github.com/Decave/JCoz/issues) page.
+
+* **I don't see my question here, how do I get help?**
+Check the rest of the wiki to see if your question is answered there. Please read [Workflow & Architecture](https://github.com/Decave/JCoz/wiki/Workflow-&-Architecture) to get a better sense of how JCoz is organized. If your question isn't answered there, please open an issue on the [issues](https://github.com/Decave/JCoz/issues) page with the `question` tag.
+
+* **Who created JCoz?**
+JCoz was created by David Vernet and Matthew Perron during their MSCS programs at Carnegie Mellon University. It was initially designed and built as part of CMU's [Parallel Programming and Architecture](http://15418.courses.cs.cmu.edu/spring2016/) course, but work has continued on it following interest in industry.
+
+* **Are there any publications related to JCoz?**
+JCoz was the silver medal at the ACM CGO Student Research Competition. A full paper is in progress and should be done soon, though our focus is currently on improving JCoz itself.
