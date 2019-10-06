@@ -4,16 +4,25 @@ JCoz currently has a 3-tier architecture: Client -> RMI Service -> Profiled Java
 ## Setting up JCoz
 Before a process can be profiled, a developer should do the following:
 1. Spin up the Java process with the JCoz native agent library specified on the command line:
-`<INSERT EXAMPLE HERE>`
+```sh
+java -cp client-0.0.1.jar:. -agentpath:$(readlink -f liblagent.so) test.TestThreadSerial -s > TestThreadSerial.log &
+```
 2. Spin up the RMI service that will facilitate communication between your JCoz client, and the to-be-profiled Java process running with the native agent:
-`<INSERT EXAMPLE HERE>`
+```sh
+java -cp client-0.0.1.jar:/usr/local/openjdk-8/lib/tools.jar jcoz.service.JCozService > JCozService.log &
+```
 3. Start your client process:
-`<INSERT EXAMPLE HERE>`
+```sh
+#java -cp client-0.0.1.jar:. test.JCozServiceTest | tee JCozServiceTest.log
+TBD
+```
 
 ## Profiling a process
-Once all of the components of the JCoz system are up and running, we're ready to profile a program. For this example workflow, assume you're trying to profile a Java program called `foo`. Assume as well that you want to see how to increase throughput at line 20 in the file `Transaction.java`. Note that this is a typical use case of a causal profiler: we have some important location in our program where we want to improve throughput (e.g. at the end of a transaction handler in a database engine, just after the "send" portion of a web server, etc). At this point, we'll assume the client has just opened. A typical profiling workflow would be as follows:
+Once all of the components of the JCoz system are up and running, we're ready to profile a program. For this example workflow, assume you're trying to profile a Java program called `foo`. Assume as well that you want to see how to increase throughput at line 20 in the file `Transaction.java`. Note that this is a typical use case of a causal profiler: we have some important location in our program where we want to improve throughput (e.g. at the end of a transaction handler in a database engine, just after the "send" portion of a web server, etc). At this point, we'll assume the client has just opened. 
 
-1. First you have to tell the client where to find the RMI service. Provide a hostname or IP and a port (or just use the default), and connect. This will create an RMI connection to a service that will let you communicate with the Java process you're trying to profile. Note thate this connection can be to either a local or a remote service.
+A typical profiling workflow would be as follows:
+
+1. First you have to tell the client where to find the RMI service. Provide a hostname or IP and a port (or just use the default `localhost:2216`), and connect. This will create an RMI connection to a service that will let you communicate with the Java process you're trying to profile. Note that this connection can be to either a local or a remote service.
 2. The service receives the client request and opens up an RMI connection. It will then use the Java Lang [Virtual Machine](https://docs.oracle.com/javase/6/docs/jdk/api/attach/spec/com/sun/tools/attach/VirtualMachine.html) class to get a list of the JVM processes running on its local host.
 3. The RMI service sends a list of available Java processes to be profiled back to the client.
 4. You then select a process to profile from the list sent to the client by the RMI service. In this case we want to profile `foo`, so select `foo`.
